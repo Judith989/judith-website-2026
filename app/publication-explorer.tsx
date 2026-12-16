@@ -12,7 +12,7 @@ export type Paper = {
   problem: string;
   doi?: string;
   url?: string;
-  venueType?: "Journal" | "Conference";
+  venueType?: "Journal" | "Conference" | "Dataset";
   scope?: "International" | "Domestic";
 };
 
@@ -129,7 +129,7 @@ export default function PublicationExplorer({ papers = defaultPapers }: { papers
         <label>
           <span>Venue type</span>
           <select value={venueType} onChange={(event) => setVenueType(event.target.value)}>
-            {["All", "Journal", "Conference"].map((option) => <option key={option}>{option}</option>)}
+            {["All", "Journal", "Conference", "Dataset"].map((option) => <option key={option}>{option}</option>)}
           </select>
         </label>
         <label>

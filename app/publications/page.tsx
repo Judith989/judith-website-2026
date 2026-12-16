@@ -13,8 +13,8 @@ function field(block: string, name: string) {
 
 function taxonomy(title: string) {
   const value = title.toLowerCase();
-  const area = /digital twin|metaverse/.test(value) ? "Digital Twins" : /explain|trust|security|intrusion|blockchain/.test(value) ? "Trustworthy AI" : /image|vision|detector|segmentation|scene/.test(value) ? "Computer Vision" : "AI-Enabled Systems";
-  const problem = /battery|energy|electric/.test(value) ? "Energy systems" : /parking|transport|vehicle|bridge|infrastructure/.test(value) ? "Mobility and infrastructure" : /farm|soil|crop|greenhouse|livestock|agri/.test(value) ? "Climate-smart agriculture" : /security|intrusion|cyber|hate/.test(value) ? "Security" : /wireless|channel|spectrum|modulation|6g/.test(value) ? "Wireless systems" : "Decision intelligence";
+  const area = /digital twin|metaverse/.test(value) ? "Digital Twins" : /explain|trust|security|intrusion|blockchain/.test(value) ? "Trustworthy AI" : /image|vision|detector|segmentation|scene|derain|restor|head-pose|fatigue/.test(value) ? "Computer Vision" : "AI-Enabled Systems";
+  const problem = /battery|energy|electric/.test(value) ? "Energy systems" : /parking|transport|vehicle|bridge|infrastructure|driver|fatigue/.test(value) ? "Mobility and infrastructure" : /farm|soil|crop|greenhouse|livestock|agri|tomato|shelf-life/.test(value) ? "Climate-smart agriculture" : /security|intrusion|cyber|hate/.test(value) ? "Security" : /wireless|channel|spectrum|modulation|6g/.test(value) ? "Wireless systems" : "Decision intelligence";
   return { area, problem };
 }
 
@@ -40,7 +40,7 @@ function loadPapers(): Paper[] {
       const doi = field(block, "doi") || undefined;
       const url = field(block, "url") || undefined;
       const authors = formatAuthors(field(block, "author"));
-      const venueType = /^@article/i.test(block) ? "Journal" as const : "Conference" as const;
+      const venueType = /IEEE DataPort/i.test(journal) ? "Dataset" as const : /^@article/i.test(block) ? "Journal" as const : "Conference" as const;
       const scope = /keywords=\{domestic\}/i.test(block) || /Korean|KICS|Korea/i.test(journal || booktitle) ? "Domestic" as const : "International" as const;
       return { year, title, venue: journal || booktitle, authors, doi, url, venueType, scope, ...taxonomy(title) };
     })

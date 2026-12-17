@@ -38,6 +38,13 @@ function abbreviateMonths(date: string) {
 }
 
 const workTitles = [
+  "A Blockchain-Integrated Framework for Measuring and Allocating Carbon Credits in Dairy Farming: Enhancing Transparency and Efficiency in GHG Emission Mitigation",
+  "Frozen-Backbone Adaptation: An Empirical Study of Component Substitution in a Pretrained Deraining Network",
+  "Do Absolute Head-Pose Angles Help Fatigue Detection on Unseen Recordings and Drivers?",
+  "FourRestore: Exploring Lightweight Architectures for Composite Image Restoration",
+  "ZittoBATT-250: Synthetic Abuse Data for Safer Smart Battery Early Warning Systems",
+  "FreshLab-Tomato: A Longitudinal Shelf-Life Dataset",
+  "A Preliminary Study on Physics-Guided Deep Learning for Smart Battery Abuse Detection",
   "Developing Future Workforce Skills through Remote Practical Training",
   "Wireless Communication Protocols for EV Digital Twin Battery Data Exchange",
   "Digital Twin and Metaverse-Enhanced Battery Management for Electric Vehicles",
@@ -116,6 +123,7 @@ function applyProfessionalHonorifics(text: string) {
 }
 
 const journalNews: NewsItem[] = [
+  { date: "December 2026", category: "Journal publication", title: "A Blockchain-Integrated Framework for Measuring and Allocating Carbon Credits in Dairy Farming published in Cleaner and Circular Bioeconomy", text: "I am pleased to share that our open-access paper has been published in Cleaner and Circular Bioeconomy. Coauthored with John Temitope Ajayi, Patience Chizoba Mba, Ikechi Saviour Igboanusi, and Daniel Dooyum Uyeh, the paper develops a blockchain-integrated framework connecting digital monitoring, greenhouse-gas accounting, independent verification, and transparent carbon-credit allocation for dairy farming.", href: "https://doi.org/10.1016/j.clcb.2026.100254" },
   { date: "May 20, 2026", category: "Internship program publication accepted", title: "Developing Future Workforce Skills through Remote Practical Training accepted for publication in Computers and Education Open", text: "I am thrilled to share that our paper has been accepted for publication in Computers and Education Open. Coauthored with Patience Chizoba Mba, Senorpe Asem-Hiablie, and Daniel Dooyum Uyeh, the paper documents how our remote practical-training model connected Kyungpook National University and Michigan State University, in affiliation with the Climate Smart Decision Support Systems Laboratory, CLIMDES, at Michigan State University, to build research capability, technical confidence, and future workforce skills. Seeing the internship program become a peer-reviewed contribution is an especially meaningful milestone.", href: "https://doi.org/10.1016/j.caeo.2026.100369" },
   { date: "September 2025", category: "Journal acceptance", title: "Wireless Communication Protocols for EV Digital Twin Battery Data Exchange accepted by the Journal of Communications and Networks", text: "I am pleased to share that my paper, coauthored with Cosmas Ifeanyi Nwakanma, Jae-Min Lee, and Dong-Seong Kim, has been accepted by the Journal of Communications and Networks. The work evaluates the communication layer required for timely, reliable battery data exchange in electric-vehicle digital twins.", href: "/publications" },
   { date: "March 2026", category: "Journal publication", title: "Digital Twin and Metaverse-Enhanced Battery Management for Electric Vehicles published in High-Confidence Computing", text: "I am pleased to share that my paper, coauthored with Ebuka Chinaechetam Nkoro, Robin Matthew Medina, Paul Michael Custodio, Cosmas Ifeanyi Nwakanma, Jae-Min Lee, and Dong-Seong Kim, has been published in High-Confidence Computing. The paper connects battery digital twins with immersive metaverse interfaces for electric-vehicle battery management.", href: "https://doi.org/10.1016/j.hcc.2025.100358" },
@@ -162,6 +170,20 @@ function EmphasizedWorks({ text }: { text: string }) {
 }
 
 const journey: NewsItem[] = [
+  {
+    date: "November 10, 2026",
+    category: "Three WACV 2027 workshop acceptances",
+    title: "Three computer-vision papers accepted to WACV 2027 workshops",
+    text: "Thrilled to share three acceptances at the IEEE/CVF Winter Conference on Applications of Computer Vision workshops. Frozen-Backbone Adaptation: An Empirical Study of Component Substitution in a Pretrained Deraining Network and FourRestore: Exploring Lightweight Architectures for Composite Image Restoration were accepted to the WVAQ Workshop, while Do Absolute Head-Pose Angles Help Fatigue Detection on Unseen Recordings and Drivers? was accepted to the HOUR Workshop. Together, the papers advance efficient image restoration and more rigorous evaluation of visual systems for real-world deployment.",
+    links: [
+      { label: "Frozen-Backbone Adaptation", href: "https://arxiv.org/abs/2612.08290" },
+      { label: "Head-pose and fatigue detection", href: "https://arxiv.org/abs/2612.08255" },
+      { label: "FourRestore", href: "https://arxiv.org/abs/2612.13873" },
+    ],
+  },
+  { date: "September 2026", category: "Dataset publication", title: "FreshLab-Tomato: A Longitudinal Shelf-Life Dataset released on IEEE DataPort", text: "Pleased to share a new longitudinal dataset developed with the DaintyMindz research team. FreshLab-Tomato follows tomato deterioration across ten days under ambient, refrigerated, and outdoor storage conditions, combining images with temperature, humidity, and spoilage annotations for research in food-quality monitoring, computer vision, machine learning, and shelf-life estimation.", href: "https://doi.org/10.21227/wvqh-5c80" },
+  { date: "July 9, 2026", category: "Conference paper", title: "ZittoBATT-250 presented at ICUFN 2026 in Milan", text: "Excited to celebrate the presentation of ZittoBATT-250: Synthetic Abuse Data for Safer Smart Battery Early Warning Systems at the 17th International Conference on Ubiquitous and Future Networks. The paper introduces synthetic battery-abuse data designed to support safer, earlier warning systems when real fault data are scarce and difficult to collect.", href: "https://doi.org/10.1109/ICUFN69619.2026.11628736" },
+  { date: "February 6, 2026", category: "Conference paper", title: "Physics-guided smart battery abuse detection presented at KICS Winter 2026", text: "Pleased to share A Preliminary Study on Physics-Guided Deep Learning for Smart Battery Abuse Detection, presented at the KICS Winter Conference. The study establishes a lightweight baseline for battery-safety classification using physics-guided synthetic data, horizon-based labeling, and time-series learning.", href: "https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE12738856" },
   { date: "June 17, 2026", category: "Virtual presentation", title: "PANDA presented virtually at i3CE 2026", text: "Excited to share that I presented PANDA, our lightweight digital twin framework for smart parking management, during the virtual program of the ASCE International Conference on Computing in Civil Engineering. The conference was held June 14 to 17 at Songdo Convensia in Songdo, Incheon, South Korea.", href: "https://www.i3ce2026.com/about/03.html" },
   { date: "June 6, 2026", category: "Conference presentation", title: "OmniRestore presented at the IEEE/CVF CVPR Workshops in Denver", text: "Pleased to share an exciting milestone for our Secure Sensing and Learning Research Lab team. I presented OmniRestore, our parameter-efficient framework for universal adverse-weather image restoration, at the Colorado Convention Center in Denver, Colorado, during the IEEE/CVF CVPR Workshops held June 3 to 7, 2026.", href: "https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Njoku_OmniRestore_A_Parameter-Efficient_Framework_for_Universal_Adverse-Weather_Image_Restoration_CVPRW_2026_paper.pdf" },
   { date: "June 12, 2026", category: "Invited talk", title: "Can AI Drive in the Storm? Restoring Vision for Autonomous Vehicles", text: "I delivered a 40-minute invited research lecture and question-and-answer session for the University of Wyoming Research Experiences for Undergraduates colloquium. Speaking with the undergraduate REU cohort, I explored how adverse weather disrupts autonomous-vehicle perception and how image restoration can help intelligent vehicles recover the visual evidence needed for safer decisions." },

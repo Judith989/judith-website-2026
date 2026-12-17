@@ -496,6 +496,11 @@ footer p { margin: 0; }
 .talk-date { color: var(--muted); font-size: 13px; padding-top: 4px; }
 .talk-row h3 { font-family: Georgia, serif; font-size: clamp(18px, 2vw, 23px); font-style: italic; font-weight: 600; line-height: 1.35; margin-bottom: 7px; }
 .talk-row p { color: var(--muted); font-size: 14px; line-height: 1.5; margin-bottom: 8px; }
+.talk-content { align-items: start; display: flex; gap: 28px; justify-content: space-between; }
+.talk-copy { min-width: 0; }
+.talk-row .talk-description { color: var(--text); max-width: 760px; }
+.talk-image { flex: 0 0 150px; }
+.talk-image img { border: 1px solid var(--line); display: block; height: auto; width: 150px; }
 .talk-row a { align-items: center; color: var(--green); display: inline-flex; font-size: 13px; font-weight: 700; gap: 5px; }
 .talk-row a:hover,.talks-footnote a:hover { text-decoration: underline; }
 .talks-footnote { color: var(--muted); font-size: 13px; margin: 24px 0 0; }
@@ -610,6 +615,9 @@ main:not([class]) .prose .lead { font-family: inherit; font-size: clamp(19px, 2v
   .home-next-links a + a { padding-left: 0; }
   .research-overview-lead { font-size: 23px; }
   .talk-row { gap: 6px; grid-template-columns: 1fr; }
+  .talk-content { align-items: flex-start; flex-direction: column; gap: 14px; }
+  .talk-image { flex-basis: auto; }
+  .talk-image img { width: 130px; }
   .portrait-note { bottom: -26px; left: -20px; max-width: 240px; }
   .proof-strip { grid-template-columns: 1fr; }
   .proof-strip div { border-bottom: 1px solid rgba(255,255,255,.14); border-right: 0; padding-left: 0; }

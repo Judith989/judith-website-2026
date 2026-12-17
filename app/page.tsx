@@ -49,7 +49,7 @@ export default function Home() {
             <ul className="profile-list">
               {selectedPublications.map((paper) => <li key={paper.title}><a href={paper.href} target="_blank" rel="noreferrer">{paper.title}</a>. {paper.venue}.</li>)}
             </ul>
-            <p className="profile-small"><a href="https://scholar.google.com/citations?user=Ag2gYzIAAAAJ" target="_blank" rel="noreferrer">Google Scholar profile</a> · 1,400+ citations</p>
+            <p className="profile-small"><a href="https://scholar.google.com/citations?user=Ag2gYzIAAAAJ" target="_blank" rel="noreferrer">Google Scholar profile</a> · 1,550+ citations · h-index 15 · i10-index 22</p>
           </section>
 
           <section id="teaching">

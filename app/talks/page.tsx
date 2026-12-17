@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHero } from "../site-chrome";
@@ -9,11 +10,54 @@ type Talk = {
   date: string;
   title: string;
   event: string;
+  description?: string;
   href?: string;
   linkLabel?: string;
+  image?: string;
+  imageAlt?: string;
 };
 
 const invitedTalks: Talk[] = [
+  {
+    date: "Nov 5, 2026",
+    title: "Can AI Drive in the Storm? Restoring Vision for Autonomous Vehicles",
+    event: "Guest speaker, Machine Learning and Data Science Club Speaker Series, Lone Star College–Kingwood, virtual",
+    description: "Delivered an interactive research talk on adverse-weather perception, image restoration, convolutional neural networks, U-Net architectures, attention mechanisms, and OmniRestore, followed by a question-and-answer session.",
+    href: "https://luma.com/wf0z01x6",
+    linkLabel: "Event page",
+    image: "/talks/lone-star-mlds-speaker-series.png",
+    imageAlt: "Flyer for Dr. Judith Njoku's virtual talk to the Lone Star College–Kingwood Machine Learning and Data Science Club",
+  },
+  {
+    date: "Oct 22, 2026",
+    title: "Smart Rural Places Panel Discussion",
+    event: "Panelist, Wyoming Computing Symposium 2026, University of Wyoming, Laramie, Wyoming",
+    description: "Joined University of Wyoming faculty and the City of Laramie to discuss technological opportunities, infrastructure gaps, data sovereignty, and digital twins for small communities.",
+    href: "https://www.uwyo.edu/soc/news-events/events/2026/wyo-computing-symposium-2026.html",
+    linkLabel: "Symposium program",
+  },
+  {
+    date: "Oct 22, 2026",
+    title: "Behavior-Aware Digital Twins for Smart Rural Infrastructure",
+    event: "Demo presenter, Smart Rural Places and Environmental Resilience session, Wyoming Computing Symposium 2026, University of Wyoming",
+    href: "https://www.uwyo.edu/soc/news-events/events/2026/wyo-computing-symposium-2026.html",
+    linkLabel: "Symposium program",
+  },
+  {
+    date: "Oct 16, 2026",
+    title: "When Vision Meets Weather: Building Efficient AI That Sees What Others Miss",
+    event: "Speaker, AI Builders Global Conference 2026, virtual",
+    description: "Delivered a TED-style talk on efficient computer vision for adverse weather and the lessons that emerge when restoration systems encounter conditions beyond familiar benchmarks.",
+    href: "https://aibuildersnetwork.org/conference/2026/schedule",
+    linkLabel: "Conference schedule",
+  },
+  {
+    date: "Oct 12, 2026",
+    title: "Efficient Image Restoration for Adverse Weather",
+    event: "Invited speaker, EECS Colloquium, University of Wyoming, Laramie, Wyoming",
+    href: "https://www.eecs.uwyo.edu/~dshukla/EECS-Colloquium.html",
+    linkLabel: "Colloquium program",
+  },
   { date: "Jun 12, 2026", title: "Can AI Drive in the Storm? Restoring Vision for Autonomous Vehicles", event: "Invited REU colloquium, University of Wyoming, Laramie" },
   { date: "May 16, 2026", title: "The Insider Playbook to Winning Global Scholarships & Fellowships", event: "Invited talk, Prof. Cosmas Daughters Forum, virtual", href: "https://www.linkedin.com/posts/pcdf-official_studyabraod-scholarships-careeradvancement-activity-7461359203580964864-CzOA" },
   { date: "May 6, 2026", title: "UW Computing Meet Up on Digital Twins", event: "Facilitator and presenter, University of Wyoming School of Computing, Laramie, Wyoming", href: "https://www.linkedin.com/posts/judith989_four-weeks-ago-i-facilitated-the-uw-computing-activity-7468040070458040320-976W" },
@@ -61,14 +105,22 @@ function TalkList({ talks }: { talks: Talk[] }) {
       {talks.map((talk) => (
         <article className="talk-row" key={talk.date + talk.title}>
           <span className="talk-date">{talk.date}</span>
-          <div>
-            <h3>{talk.title}</h3>
-            <p>{talk.event}</p>
-            {talk.href && (talk.href.startsWith("/") ? (
-              <Link href={talk.href}>{talk.linkLabel ?? "Details"} <ArrowUpRight size={14} /></Link>
-            ) : (
-              <a href={talk.href} target="_blank" rel="noreferrer">{talk.linkLabel ?? "Paper or event"} <ArrowUpRight size={14} /></a>
-            ))}
+          <div className="talk-content">
+            <div className="talk-copy">
+              <h3>{talk.title}</h3>
+              <p>{talk.event}</p>
+              {talk.description && <p className="talk-description">{talk.description}</p>}
+              {talk.href && (talk.href.startsWith("/") ? (
+                <Link href={talk.href}>{talk.linkLabel ?? "Details"} <ArrowUpRight size={14} /></Link>
+              ) : (
+                <a href={talk.href} target="_blank" rel="noreferrer">{talk.linkLabel ?? "Paper or event"} <ArrowUpRight size={14} /></a>
+              ))}
+            </div>
+            {talk.image && (
+              <a className="talk-image" href={talk.image} target="_blank" rel="noreferrer" aria-label="Open event flyer">
+                <Image src={talk.image} alt={talk.imageAlt ?? "Event flyer"} width={190} height={294} />
+              </a>
+            )}
           </div>
         </article>
       ))}
